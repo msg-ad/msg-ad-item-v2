@@ -1445,7 +1445,10 @@
 
   /* ---------- 메모장: localStorage 자동 저장 ---------- */
   (()=>{
-    const KEY0='universal_wide_fontscale.memo', list=$('#memoList'), st=$('#memoSt');
+    const KEY0='msg-ad-item-v2.memo', list=$('#memoList'), st=$('#memoSt');
+    // v2 메모는 v1과 다른 이름으로 저장 — 공유 주소 msg-ad.github.io는 v1 · v2가 같은 브라우저 저장소를 써서 v1 메모가 v2에 보였음 (사용자 요청 12-29)
+    // 로컬(localhost 등)에서는 예전 이름으로 저장된 메모를 한 번만 새 이름으로 옮김. 공유 주소(github.io)의 예전 이름 메모는 v1 것이라 옮기지 않음
+    try{ if(!/github\.io$/.test(location.hostname)&&!localStorage.getItem(KEY0+'.v2moved')){ const OLD='universal_wide_fontscale.memo'; Object.keys(localStorage).filter(k=>k.startsWith(OLD)).forEach(k=>{ const nk=KEY0+k.slice(OLD.length); if(localStorage.getItem(nk)==null) localStorage.setItem(nk,localStorage.getItem(k)); }); localStorage.setItem(KEY0+'.v2moved','1'); } }catch(e){}
     // 아이템별 메모 (사용자 요청) — 모션 텍스트1은 기존 메모를 그대로 이어 씀, 나머지는 아이템마다 따로 저장
     // 메모 = 한 덩어리 편집 영역 · 한 줄 = { c:체크박스 있음, d:체크됨, t:글 } (사용자 요청)
     //  - 끌어서 선택한 범위에 체크박스가 들어 있으면 Ctrl/⌘+C·X로 체크박스째 복사, Ctrl/⌘+V로 붙여 넣기(「[ ] 」 글로도 복사돼 다른 곳에 붙여도 표시가 남음)
