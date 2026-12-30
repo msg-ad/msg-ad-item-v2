@@ -607,9 +607,9 @@
   .gl-slide{position:relative;flex:0 0 25%;overflow:hidden;display:flex;flex-direction:column;justify-content:flex-end;padding:16px 14px calc((100cqw - 24px) * .23545 + 30px)}   /* 문구 아래 = 타일(정사각형) + 위아래 여백 16·14 — 와이드 62.5 → 92 그대로 */
   .gl-slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
   .gl-slide::after{content:'';position:absolute;inset:0;pointer-events:none;background:linear-gradient(to bottom,rgba(0,0,0,0) 60%,rgba(0,0,0,.7) 100%)}   /* 피그마 universal_shorts 커버(Linear · 60% #000 0% → 100% #000 100% · 레이어 70%, 위가 어두움)를 Y축 반대로 — 어두운 쪽 아래 (사용자 요청 12-26) */
-  .gl-cap{position:relative;z-index:1;overflow-wrap:anywhere;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.3);display:flex;flex-direction:column}
-  .gl-cap span{font-size:calc(var(--fg14)*1px);font-weight:400;line-height:1;letter-spacing:0;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.6);word-break:keep-all}   /* 타이틀1 = 피그마 08 TH_Widelist 텍스트: Pretendard Bold 700 · 18 · 줄 높이 100% · 자간 0 · #FFFFFF(WHITE000S) · Drop shadow 0 0 2 0 #000 60% (사용자 캡처 12-26) · 글자크기 설정 따라 커짐 */
-  .gl-cap b{margin-top:4px;font-size:calc(var(--fg18)*1px);font-weight:600;line-height:1.3;word-break:keep-all}
+  .gl-cap{position:relative;z-index:1;overflow-wrap:anywhere;color:#fff;text-shadow:0 0 2px rgba(0,0,0,.6);display:flex;flex-direction:column}
+  .gl-cap span{font-size:calc(var(--fg14)*1px);font-weight:400;line-height:normal;letter-spacing:0;color:#FFFFFF;text-shadow:0 0 2px rgba(0,0,0,.6);word-break:keep-all}   /* 타이틀1 = 피그마 08 TH_Widelist 텍스트: Pretendard Bold 700 · 18 · 줄 높이 100% · 자간 0 · #FFFFFF(WHITE000S) · Drop shadow 0 0 2 0 #000 60% (사용자 캡처 12-26) · 글자크기 설정 따라 커짐 */
+  .gl-cap b{margin-top:4px;font-size:calc(var(--fg18)*1px);font-weight:700;line-height:normal;word-break:keep-all}   /* 피그마 최종본 11 TH_shorts · 10 TH_Inset_Text 타이틀 = Bold · 줄 높이 auto · 그림자 0 0 2 #00000099 (12-30, 글자 크기는 목업 18 유지)
   .gl-thumbs{position:absolute;left:12px;right:12px;bottom:16px;z-index:2;display:flex;gap:1.94%}   /* 간격 = 타일 폭의 8.2% · 반경 2 (사용자 첨부 실측 타일 352 · 간격 29 · 반경 10 비율, 반경은 @rS 2) */
   .gl-thumb{position:relative;flex:0 0 23.545%;aspect-ratio:1 / 1;border:0;padding:0;border-radius:2px;overflow:hidden;background:#fff;cursor:pointer}
   .gl-thumb img{width:100%;height:100%;object-fit:cover;display:block}
