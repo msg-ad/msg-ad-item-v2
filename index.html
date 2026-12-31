@@ -458,6 +458,7 @@
   .t2[data-st=ended] .t2-box{color:var(--t2endd)}
   .t2[data-sty=banner]{container-type:inline-size;padding-top:10px}   /* 배너형: 말풍선 위에서 10 (사용자 요청 12-26, 전에는 14) */
   .t2[data-sty=banner] .t2-banner{--bw:min(40px,calc((100cqw - 63px) / 4))}   /* 정책: 말풍선 최소 폭 170까지 숫자 칸만 비례 축소 · 일시분초 글자(11)는 고정 */
+  .t2[data-sty=text]{padding-bottom:9px}   /* 텍스트형: 글자 줄(15) 아래 → 다음 컴포넌트(썸네일) 11 = 유니버셜 스튜디오 캡처 실측 (사용자 요청 12-31 · 숫자 칸 줄높이 여유 2 + 9, 전에는 2 + 12 = 14) */
   .t2[data-sty=text].has-ttl{display:flex;align-items:center;justify-content:center;gap:10px;text-align:left}   /* 정책 캡처 Timer_text: 타이틀 바로 옆에 타이머 한 줄, 묶음째 정렬 (간격 10은 목업 가정) */
   .t2[data-sty=text] .t2-title{font-size:calc(var(--fq15)*1px);margin:0;flex:0 1 auto;min-width:0}   /* 타이틀 = text 컨트롤 기본 @fM 15 · @GRAY900S (@키워드 위키 290325284) · 굵게는 정책 캡처 */
   .t2[data-sty=text].has-ttl .t2-v{flex:none}
