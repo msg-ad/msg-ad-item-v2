@@ -462,7 +462,7 @@
   .t2[data-sty=text] .t2-title{font-size:calc(var(--fq15)*1px);margin:0;flex:0 1 auto;min-width:0}   /* 타이틀 = text 컨트롤 기본 @fM 15 · @GRAY900S (@키워드 위키 290325284) · 굵게는 정책 캡처 */
   .t2[data-sty=text].has-ttl .t2-v{flex:none}
   .t2[data-sty=text].has-ttl .t2-title,.t2[data-sty=text].has-ttl .t2-text{line-height:1}   /* 타이틀 있음: 타이틀 Pretendard 700 · 15 · 줄높이 100% · @GRAY900S (사용자 캡처 12-26) · 타이머도 15 · 줄높이 100% */
-  .t2[data-sty=text]:not(.has-ttl) .t2-text{font-size:calc(var(--fq19)*1px);line-height:1}   /* 타이틀 없음: Pretendard 700 · 19 · 줄높이 100% (사용자 캡처 12-26) · 글자크기 배율 따라감 */
+  .t2[data-sty=text]:not(.has-ttl) .t2-text{line-height:1}   /* 타이틀 없음: 타이틀만 숨기고 타이머는 타이틀 있을 때와 같은 15 · 줄높이 100% (사용자 요청 12-31 · 12-26의 19 대체) */
   .t2[data-sty=text].has-ttl[data-al=between]{justify-content:space-between}   /* 분초 + 타이틀 양끝: 타이틀 왼쪽 · 타이머 오른쪽 (사용자 캡처 12-26) */
   .t2[data-fw=regular] .t2-title,.t2[data-fw=regular] .t2-text{font-weight:400}   /* 글자 굵기 Regular/Bold — timerlabel·text style [] 의 bold 선택 (위키 290328869) · 타이틀·타이머 함께 적용, 기본 Bold는 목업 가정 */
   [data-t2-up="1"] .t2[data-sty=text].has-ttl{flex-direction:column;justify-content:flex-start;align-items:center;text-align:center;gap:4px}   /* 정책: 글자크기 가변 대응 시 2줄(타이틀 · 타이머) 가운데 */
