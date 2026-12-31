@@ -1678,10 +1678,9 @@ function itemControls(){
     h+=rowH('상태 보기',chipsH('timer2.view',['실시간','진행 중','임박','종료'],t.view));
     if(t.style==='텍스트형'){
       h+=rowH('시간 설정',chipsH('timer2.tfmt',['일시분초','시분초','분초'],t.tfmt));
-      const ms=t.tfmt==='분초';
       h+=rowH('글자 굵기',chipsH('timer2.fw',['Regular','Bold'],t.fw));   // 텍스트형 전체(타이틀 + 타이머) 굵기 (사용자 요청 12-26)
       if(!t.ttlOn) h+=rowH('정렬',chipsH('timer2.align',['가운데','왼쪽'],t.align==='왼쪽'?'왼쪽':'가운데'));
-      else if(ms) h+=rowH('정렬',chipsH('timer2.align',['가운데','양끝'],t.align==='양끝'?'양끝':'가운데'));
+      else h+=rowH('정렬',chipsH('timer2.align',['가운데','양끝'],t.align==='양끝'?'양끝':'가운데'));   // 일시분초 · 시분초 · 분초 모두 가운데/양끝 (사용자 요청 12-31)
     }
   }else if(item==='chip'){
     h+=rowH('칩',`<div style="flex:1;min-width:0">${IT.chip.chips.map((v,i)=>`<label class="board-field cx-input"><input class="board-in" data-chp="${i}" value="${esc(v)}" aria-label="칩 ${i+1}"></label>`).join('')}</div>`,true);
@@ -1858,7 +1857,7 @@ function tileH(t=tEd()){
 const gPer=()=>fmt==='carousel';
 function gCard(i){ const G=IT.grid; return G.cards[i]||(G.cards[i]={sel:G.sel,cc:G.cc,ratio:G.ratio,ord:[...G.ord],imgs:{...G.imgs},txt:JSON.parse(JSON.stringify(G.txt))}); }
 const GD=()=>gPer()?gCard(IT.grid.kc):IT.grid;
-const T2_LIM={'일시분초':6,'시분초':8,'분초':10};   // 타이머2 텍스트형 타이틀 글자 수 — 일시분초 6 · 분초 10 (사용자 요청 12-26) · 시분초 8은 목업 가정
+const T2_LIM={'일시분초':8,'시분초':8,'분초':8};   // 타이머2 텍스트형 타이틀 글자 수 — 시간 설정과 상관없이 8자 (사용자 요청 12-31)
 const t2Lim=()=>T2_LIM[IT.timer2.tfmt]||6;
 const GT_LIM={t1:16,t2:13};   // 이미지 위 문구 글자 수 — 타이틀1 16자 · 타이틀2 13자 (사용자 요청 12-26)
 // 기본 소재 = 소재 라이브러리의 폴로 랄프로렌 4장 · 문구도 그 소재에 맞춤 (사용자 요청 12-26 · 문구·할인율은 목업 가정)
@@ -1914,7 +1913,7 @@ function renderItem(){
     lastTimer=''; tickTimer();
   }
   if(item==='timer2'){
-    const t=IT.timer2, ttl=t.style==='텍스트형'&&t.ttlOn?graphemes(t.title.trim()).slice(0,t2Lim()).join(''):'', al=t.style!=='텍스트형'?'center':!t.ttlOn?(t.align==='왼쪽'?'left':'center'):(t.tfmt==='분초'&&t.align==='양끝'?'between':'center');   // 분초 + 타이틀이면 가운데/양끝 (사용자 요청 12-26)   // 타이틀 on = 묶음 가운데 고정 · off = 가운데/왼쪽 (사용자 요청 12-26)   // 배너형은 타이틀 없음 (사용자 요청 12-26)
+    const t=IT.timer2, ttl=t.style==='텍스트형'&&t.ttlOn?graphemes(t.title.trim()).slice(0,t2Lim()).join(''):'', al=t.style!=='텍스트형'?'center':!t.ttlOn?(t.align==='왼쪽'?'left':'center'):(t.align==='양끝'?'between':'center');   // 분초 + 타이틀이면 가운데/양끝 (사용자 요청 12-26)   // 타이틀 on = 묶음 가운데 고정 · off = 가운데/왼쪽 (사용자 요청 12-26)   // 배너형은 타이틀 없음 (사용자 요청 12-26)
     const inner=`<div class="t2${ttl?' has-ttl':''}" data-sty="${t.style==='텍스트형'?'text':'banner'}" data-al="${al}"${t.style==='텍스트형'&&t.fw==='Regular'?' data-fw="regular"':''} role="timer">${ttl?`<div class="t2-title">${esc(ttl)}</div>`:''}<div class="t2-v"></div></div>`;
     const roots=fmt==='carousel'?[...document.querySelectorAll('#xBubble .crs > .cf')].filter((_,i)=>tmOn('timer2',i)):[mRoot()];   // 카탈로그는 카탈로그 말풍선 맨 위 · 캐러셀은 켠 카드마다 맨 위
     roots.forEach(r=>{ r?.insertAdjacentHTML('afterbegin',inner); r?.firstElementChild.classList.add('it-mod'); });
